@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101010">
+<title>IRON HOUSE | Premium Fitness Club</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{--black:#101010;--red:#ed302b;--white:#f5f5f5}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{background:var(--black);color:var(--white);font-family:'DM Sans',sans-serif}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer}
+section{padding:90px 7%}
+.logo{font-family:'Barlow Condensed';font-size:32px;font-weight:900}
+.logo span,.red{color:var(--red)}
+nav{height:75px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;background:#101010;position:sticky;top:0;z-index:100;border-bottom:1px solid #292929}
+.nav-links{display:flex;align-items:center;gap:25px}
+.nav-links a{font-size:12px;color:#ddd}
+.nav-links a:hover{color:var(--red)}
+.nav-cta{background:var(--red);padding:13px 20px}
+.menu{display:none;background:none;border:0;color:white;font-size:27px}
+.btn,.btn-outline{display:inline-flex;align-items:center;justify-content:center;padding:16px 25px;font-size:12px;font-weight:800;letter-spacing:1px}
+.btn{background:var(--red);color:white;border:0}
+.btn:hover{background:#c51d19;transform:translateY(-2px)}
+.btn-outline{border:1px solid #777}
+.hero{min-height:640px;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:70px 7%;gap:35px}
+.tag,.section-tag{color:var(--red);font-size:12px;letter-spacing:3px;font-weight:800;margin-bottom:18px}
+.hero h1{font-family:'Barlow Condensed';font-size:clamp(65px,8vw,105px);line-height:.91;font-weight:900}
+.hero p{color:#aaa;font-size:15px;line-height:1.9;margin:25px 0 30px;max-width:440px}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap}
+.hero-image{height:490px;position:relative}
+.hero-image img{width:100%;height:100%;object-fit:cover}
+.image-label{position:absolute;bottom:20px;left:-15px;background:var(--red);padding:15px 22px;font-weight:800;font-size:12px}
+.section-head{text-align:center;max-width:700px;margin:0 auto 45px}
+.section-head h2{font-family:'Barlow Condensed';font-size:clamp(40px,5vw,62px);line-height:1;text-transform:uppercase}
+.section-head p{color:#999;font-size:14px;line-height:1.8;margin-top:15px}
+.features,.transform,.reviews{background:#1b1b1b}
+.feature-grid,.training-grid,.price-grid,.review-grid,.trainer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feature{background:#222;padding:30px;border-bottom:3px solid var(--red)}
+.number{font-family:'Barlow Condensed';font-size:45px;color:var(--red);font-weight:800}
+.feature h3{margin:12px 0}
+.feature p,.review p{font-size:13px;line-height:1.8;color:#aaa}
+.training-card{height:340px;position:relative;overflow:hidden}
+.training-card img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.training-card:hover img{transform:scale(1.08)}
+.training-card:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent,rgba(0,0,0,.9))}
+.training-info{position:absolute;bottom:25px;left:25px;z-index:2}
+.training-info h3{font-family:'Barlow Condensed';font-size:32px;text-transform:uppercase}
+.training-info p{font-size:12px;color:#ddd}
+.transform{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:50px}
+.transform-image{height:420px}
+.transform-image img{width:100%;height:100%;object-fit:cover}
+.transform-copy h2{font-family:'Barlow Condensed';font-size:58px;line-height:1;text-transform:uppercase}
+.transform-copy p{color:#aaa;font-size:14px;line-height:1.9;margin:22px 0}
+.note{font-size:11px;color:#888;margin-top:15px}
+.trainer-card{background:#202020;overflow:hidden}
+.trainer-card img{width:100%;height:310px;object-fit:cover;display:block}
+.trainer-info{padding:22px}
+.trainer-info h3{font-family:'Barlow Condensed';font-size:27px}
+.trainer-info p{font-size:12px;color:#aaa;margin-top:7px}
+.trainer-note{text-align:center;color:#888;font-size:11px;margin-top:22px}
+.price-card{background:#202020;padding:32px 25px;border:1px solid #333;position:relative}
+.price-card.popular{border:2px solid var(--red)}
+.popular-label{position:absolute;right:12px;top:12px;background:var(--red);padding:7px;font-size:9px}
+.plan{font-size:13px;color:#bbb;font-weight:800;letter-spacing:2px}
+.price{font-family:'Barlow Condensed';font-size:55px;margin:15px 0}
+.price small{font-family:'DM Sans';font-size:12px;color:#aaa}
+.price-desc{color:#999;font-size:12px;margin-bottom:20px}
+.price-card ul{list-style:none;margin-bottom:25px}
+.price-card li{font-size:13px;padding:12px 0;border-bottom:1px solid #373737}
+.price-card li:before{content:"✓";color:var(--red);margin-right:10px}
+.price-card .btn{display:flex}
+.review{background:#252525;padding:25px;border-top:3px solid var(--red)}
+.stars{color:#ffb52e;letter-spacing:3px}
+.review p{margin:16px 0}
+.review small,.sample-label{color:#999;font-size:11px}
+.sample-label{display:block;color:#ffb52e;margin-top:12px}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.info-box{background:#202020;padding:32px}
+.info-box h3{font-family:'Barlow Condensed';font-size:30px;margin-bottom:20px}
+.time-row{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid #393939;font-size:13px}
+.time-row span:last-child{color:var(--red);font-weight:700}
+.info-box p{font-size:13px;color:#aaa;line-height:1.9;margin-bottom:13px}
+.map-box{margin-top:25px;background:#202020;padding:12px}
+.map-box iframe{width:100%;height:290px;border:0;display:block}
+.map-caption{font-size:11px;color:#aaa;padding:12px 5px}
+.map-link{display:inline-block;margin:5px;color:var(--red);font-size:12px;font-weight:800}
+.final-cta{text-align:center;background:linear-gradient(#000b,#000d),url('https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&w=1600&q=85') center/cover}
+.final-cta h2{font-family:'Barlow Condensed';font-size:clamp(45px,7vw,75px)}
+.final-cta p{color:#ccc;margin:18px auto 28px;max-width:550px;line-height:1.8;font-size:14px}
+.trial-section{background:#151515}
+.trial-form{max-width:520px;margin:auto;display:grid;gap:15px}
+.trial-form input{width:100%;padding:17px;background:#202020;border:1px solid #444;color:white;font-size:14px;outline:none;border-radius:2px}
+.trial-form input:focus{border-color:var(--red)}
+.trial-form input::placeholder{color:#999}
+.trial-form button{width:100%;min-height:52px}
+.form-note{text-align:center;color:#888;font-size:11px;margin-top:15px}
+footer{background:#080808;padding:55px 7% 25px}
+.footer-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:40px;padding-bottom:35px}
+.footer-col h3{font-family:'Barlow Condensed';font-size:25px;margin-bottom:18px}
+.footer-col p,.footer-col a{color:#999;font-size:12px;line-height:2;display:block}
+.footer-wa{color:var(--red)!important;font-weight:800}
+.footer-bottom{border-top:1px solid #292929;padding-top:22px;color:#777;text-align:center;font-size:11px}
+
+/* WHATSAPP FLOATING BUTTON */
+.float-wa{
+position:fixed;
+right:16px;
+bottom:16px;
+width:52px;
+height:52px;
+display:flex;
+align-items:center;
+justify-content:center;
+z-index:99999;
+border-radius:50%;
+box-shadow:0 4px 16px rgba(0,0,0,0.45);
+text-decoration:none;
+}
+.float-wa img{
+width:100%;
+height:100%;
+display:block;
+}
+@media(max-width:800px){
+nav{height:70px}
+.menu{display:block}
+.nav-links{display:none;position:absolute;top:70px;left:0;width:100%;background:#151515;padding:25px 7%;flex-direction:column;align-items:flex-start;gap:22px}
+.nav-links.active{display:flex}
+.hero{grid-template-columns:1fr;padding-top:55px}
+.hero-image{height:340px;margin-top:20px}
+.hero-buttons{display:grid;grid-template-columns:1fr;gap:12px}
+.hero-buttons a{width:100%;min-height:48px}
+.feature-grid,.training-grid,.price-grid,.review-grid,.trainer-grid,.info-grid{grid-template-columns:1fr}
+.training-card{height:300px}
+.transform{grid-template-columns:1fr;gap:30px}
+.transform-image{height:310px}
+.transform-copy h2{font-size:48px}
+.footer-grid{grid-template-columns:1fr;gap:25px}
+section{padding:70px 7%}
+}
+</style>
+</head>
+
+<body>
+<nav>
+<a href="#" class="logo">IRON<span>HOUSE.</span></a>
+<button class="menu" id="menuButton" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks" onclick="toggleMenu()">☰</button>
+<div class="nav-links" id="navLinks">
+<a href="#training" onclick="closeMenu()">Training</a>
+<a href="#trainers" onclick="closeMenu()">Trainers</a>
+<a href="#pricing" onclick="closeMenu()">Membership</a>
+<a href="#free-trial" onclick="closeMenu()">Free Trial</a>
+<a href="#reviews" onclick="closeMenu()">Reviews</a>
+<a href="#location" onclick="closeMenu()">Location</a>
+<a href="#pricing" class="nav-cta" onclick="closeMenu()">JOIN NOW</a>
+</div>
+</nav>
+
+<header class="hero">
+<div>
+<div class="tag">NO EXCUSES. JUST RESULTS.</div>
+<h1>BUILD YOUR<br><span class="red">STRONGEST</span><br>SELF.</h1>
+<p>Train harder. Get stronger. Become the best version of yourself. Join a fitness community that pushes you beyond your limits.</p>
+<div class="hero-buttons">
+<a href="#pricing" class="btn">EXPLORE MEMBERSHIPS ↗</a>
+<a href="#location" class="btn-outline">FIND US</a>
+</div>
+</div>
+<div class="hero-image">
+<img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=85" alt="Gym interior">
+<div class="image-label">TRAIN HARD. STAY STRONG.</div>
+</div>
+</header>
+
+<section class="features">
+<div class="section-head">
+<div class="section-tag">WHY IRON HOUSE?</div>
+<h2>MORE THAN JUST A <span class="red">GYM.</span></h2>
+<p>Everything you need to turn your fitness goals into reality.</p>
+</div>
+<div class="feature-grid">
+<div class="feature"><div class="number">01</div><h3>Modern Equipment</h3><p>Train with a wide range of strength and cardio equipment.</p></div>
+<div class="feature"><div class="number">02</div><h3>Expert Trainers</h3><p>Get guidance and support to improve your workouts safely.</p></div>
+<div class="feature"><div class="number">03</div><h3>Results Focused</h3><p>Build consistency, improve strength, and track your progress.</p></div>
+</div>
+</section>
+
+<section id="training">
+<div class="section-head">
+<div class="section-tag">TRAIN YOUR WAY</div>
+<h2>FIND YOUR <span class="red">STRENGTH.</span></h2>
+<p>From heavy lifting to high-energy cardio, make every workout count.</p>
+</div>
+<div class="training-grid">
+<div class="training-card"><img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=900&q=85" alt="Strength training"><div class="training-info"><h3>Strength Training</h3><p>Build power. Build confidence.</p></div></div>
+<div class="training-card"><img src="https://images.unsplash.com/photo-1534258936925-c58bed479fcb?auto=format&fit=crop&w=900&q=85" alt="Cardio workout"><div class="training-info"><h3>Cardio Fitness</h3><p>Push your limits every day.</p></div></div>
+<div class="training-card"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85" alt="Personal workout"><div class="training-info"><h3>Personal Training</h3><p>Training built around your goals.</p></div></div>
+</div>
+</section>
+
+<section class="transform">
+<div class="transform-image"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1000&q=85" alt="Athlete working out"></div>
+<div class="transform-copy">
+<div class="section-tag">YOUR JOURNEY STARTS HERE</div>
+<h2>YOUR GOALS.<br><span class="red">YOUR GRIND.</span><br>YOUR RESULTS.</h2>
+<p>Every rep counts. Every workout matters. Start with a goal, stay consistent, and work towards the stronger version of yourself.</p>
+<a href="#pricing" class="btn">START YOUR JOURNEY ↗</a>
+<div class="note">Illustrative fitness imagery. No real member transformation is claimed.</div>
+</div>
+</section>
+
+<section id="trainers">
+<div class="section-head">
+<div class="section-tag">MEET THE TEAM</div>
+<h2>TRAIN WITH THE <span class="red">BEST.</span></h2>
+<p>Support and guidance to help you move towards your fitness goals.</p>
+</div>
+<div class="trainer-grid">
+<div class="trainer-card"><img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?auto=format&fit=crop&w=800&q=85" alt="Trainer one"><div class="trainer-info"><h3>STRENGTH COACH</h3><p>Strength & Conditioning · Sample profile</p></div></div>
+<div class="trainer-card"><img src="https://images.unsplash.com/photo-1549476464-37392f717541?auto=format&fit=crop&w=800&q=85" alt="Trainer two"><div class="trainer-info"><h3>FITNESS COACH</h3><p>General Fitness · Sample profile</p></div></div>
+<div class="trainer-card"><img src="https://images.unsplash.com/photo-1579758629938-03607ccdbaba?auto=format&fit=crop&w=800&q=85" alt="Trainer three"><div class="trainer-info"><h3>PERSONAL TRAINER</h3><p>Personal Training · Sample profile</p></div></div>
+</div>
+<p class="trainer-note">Concept profiles and illustrative photos. Replace with actual trainer names and photos.</p>
+</section>
+
+<section id="pricing">
+<div class="section-head">
+<div class="section-tag">MEMBERSHIP PLANS</div>
+<h2>INVEST IN <span class="red">YOURSELF.</span></h2>
+<p>Choose a membership that fits your goals and routine.</p>
+</div>
+<div class="price-grid">
+<div class="price-card">
+<div class="plan">MONTHLY PLAN</div><div class="price">₹999 <small>/ month</small></div>
+<div class="price-desc">Flexible fitness membership.</div>
+<ul><li>Gym floor access</li><li>Strength equipment</li><li>Cardio equipment</li><li>General workout guidance</li></ul>
+<a href="https://api.whatsapp.com/send?phone=917037600915&text=Hello%2C%20I%20am%20interested%20in%20the%20Monthly%20membership." class="btn" target="_blank" rel="noopener">JOIN MONTHLY</a>
+</div>
+<div class="price-card popular">
+<div class="popular-label">POPULAR</div>
+<div class="plan">QUARTERLY PLAN</div><div class="price">₹2499 <small>/ 3 months</small></div>
+<div class="price-desc">Stay consistent for longer.</div>
+<ul><li>3 months gym access</li><li>Strength equipment</li><li>Cardio equipment</li><li>Workout guidance</li></ul>
+<a href="https://api.whatsapp.com/send?phone=917037600915&text=Hello%2C%20I%20am%20interested%20in%20the%20Quarterly%20membership." class="btn" target="_blank" rel="noopener">JOIN QUARTERLY</a>
+</div>
+<div class="price-card">
+<div class="plan">YEARLY PLAN</div><div class="price">₹7999 <small>/ year</small></div>
+<div class="price-desc">Make fitness a lifestyle.</div>
+<ul><li>12 months gym access</li><li>Strength equipment</li><li>Cardio equipment</li><li>Workout guidance</li></ul>
+<a href="https://api.whatsapp.com/send?phone=917037600915&text=Hello%2C%20I%20am%20interested%20in%20the%20Yearly%20membership." class="btn" target="_blank" rel="noopener">JOIN YEARLY</a>
+</div>
+</div>
+<p class="note" style="text-align:center">Demo prices only. Replace with actual gym membership fees.</p>
+</section>
+
+<section class="trial-section" id="free-trial">
+<div class="section-head">
+<div class="section-tag">YOUR FIRST STEP</div>
+<h2>BOOK A <span class="red">FREE TRIAL.</span></h2>
+<p>Enter your details and send a trial request to our team.</p>
+</div>
+<form class="trial-form" onsubmit="bookTrial(event)">
+<input type="text" id="trialName" placeholder="Your Full Name" autocomplete="name" required>
+<input type="tel" id="trialPhone" placeholder="Your 10-digit Phone Number" autocomplete="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required>
+<button type="submit" class="btn">BOOK MY FREE TRIAL ↗</button>
+</form>
+<p class="form-note">Your WhatsApp app will open with your enquiry ready to send.</p>
+</section>
+
+<section class="reviews" id="reviews">
+<div class="section-head">
+<div class="section-tag">MEMBER EXPERIENCES</div>
+<h2>THE <span class="red">COMMUNITY</span> SPEAKS.</h2>
+<p>Real trust comes from real member experiences.</p>
+</div>
+<div class="review-grid">
+<div class="review"><div class="stars">★★★★★</div><p>"A welcoming gym environment with plenty of room to work towards your fitness goals."</p><h4>Sample Member 01</h4><small>Illustrative content</small><span class="sample-label">SAMPLE REVIEW — NOT A REAL TESTIMONIAL</span></div>
+<div class="review"><div class="stars">★★★★★</div><p>"Supportive coaching and a motivating atmosphere make every workout feel worthwhile."</p><h4>Sample Member 02</h4><small>Illustrative content</small><span class="sample-label">SAMPLE REVIEW — NOT A REAL TESTIMONIAL</span></div>
+<div class="review"><div class="stars">★★★★★</div><p>"A clean, energetic space to build a consistent fitness routine."</p><h4>Sample Member 03</h4><small>Illustrative content</small><span class="sample-label">SAMPLE REVIEW — NOT A REAL TESTIMONIAL</span></div>
+</div>
+</section>
+
+<section id="location">
+<div class="section-head">
+<div class="section-tag">VISIT OUR GYM</div>
+<h2>YOUR FITNESS <span class="red">DESTINATION.</span></h2>
+<p>Come in, meet the team, and take your first step.</p>
+</div>
+<div class="info-grid">
+<div class="info-box">
+<h3>OPENING HOURS</h3>
+<div class="time-row"><span>Monday – Friday</span><span>6 AM – 10 PM</span></div>
+<div class="time-row"><span>Saturday</span><span>7 AM – 9 PM</span></div>
+<div class="time-row"><span>Sunday</span><span>8 AM – 1 PM</span></div>
+<p style="margin-top:18px">Sample timings. Confirm actual hours before publishing.</p>
+</div>
+<div class="info-box">
+<h3>FIND OUR GYM</h3>
+<p><strong>Address:</strong></p>
+<p>[Add actual gym street address, city, state and PIN code]</p>
+<p><strong>Phone / WhatsApp:</strong></p>
+<p>+91 7037600915</p>
+<a class="btn" href="https://api.whatsapp.com/send?phone=917037600915" target="_blank" rel="noopener">CONTACT US ON WHATSAPP</a>
+</div>
+</div>
+<div class="map-box">
+<iframe src="https://www.google.com/maps?q=Agra%2C%20Uttar%20Pradesh%2C%20India&output=embed" loading="lazy" title="Sample map of Agra"></iframe>
+<p class="map-caption">Sample Agra map only. Replace with the real gym location.</p>
+<a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Agra%2C%20Uttar%20Pradesh%2C%20India" target="_blank" rel="noopener">OPEN MAPS ↗</a>
+</div>
+</section>
+
+<section class="final-cta">
+<div class="section-tag">STOP WAITING. START TRAINING.</div>
+<h2>READY TO GET <span class="red">STRONGER?</span></h2>
+<p>Your fitness journey doesn't begin tomorrow. It begins with one decision today.</p>
+<a href="https://api.whatsapp.com/send?phone=917037600915&text=Hello%2C%20I%20want%20to%20join%20the%20gym." class="btn" target="_blank" rel="noopener">GET YOUR MEMBERSHIP ↗</a>
+</section>
+
+<footer>
+<div class="footer-grid">
+<div class="footer-col">
+<a href="#" class="logo">IRON<span>HOUSE.</span></a>
+<p style="margin-top:15px">Train hard. Stay strong. Build a better you. Your fitness journey starts here.</p>
+</div>
+<div class="footer-col">
+<h3>QUICK LINKS</h3>
+<a href="#training">Training</a>
+<a href="#trainers">Trainers</a>
+<a href="#pricing">Membership Plans</a>
+<a href="#free-trial">Book Free Trial</a>
+<a href="#reviews">Member Reviews</a>
+<a href="#location">Location & Timings</a>
+</div>
+<div class="footer-col">
+<h3>CONTACT US</h3>
+<p>[Gym Street Address]</p>
+<p>[City, State, PIN Code]</p>
+<p>Phone: +91 7037600915</p>
+<a class="footer-wa" href="https://api.whatsapp.com/send?phone=917037600915" target="_blank" rel="noopener">WHATSAPP US ↗</a>
+</div>
+</div>
+<div class="footer-bottom">© 2026 IRON HOUSE Demo Website. All Rights Reserved.</div>
+</footer>
+
+<!-- WHATSAPP FLOATING BUTTON -->
+<a class="float-wa"
+href="https://api.whatsapp.com/send?phone=917037600915"
+target="_blank"
+rel="noopener noreferrer"
+aria-label="Chat on WhatsApp">
+<img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+</a>
+
+<script>
+function toggleMenu(){
+ const nav=document.getElementById('navLinks');
+ const button=document.getElementById('menuButton');
+ nav.classLis
